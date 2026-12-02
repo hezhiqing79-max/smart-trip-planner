@@ -6,8 +6,6 @@ live weather forecast with OpenStreetMap points of interest and builds a day-by-
 outdoor sights go on the sunniest days, museums and galleries on the rainy ones, and each day
 is ordered as a short walking route. A saved plan can be **refreshed** later when the forecast changes.
 
-Final project for *Service Design and Engineering* 2026/2027, University of Trento (individual project by Guoqing He, student ID 275967).
-The technical report is in [`docs/report/report.pdf`](docs/report/report.pdf).
 
 ## Architecture
 
