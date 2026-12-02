@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Trip Planner – Technical Report</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 2pt; }
+  .sub { color: #555; margin: 0 0 8pt; font-size: 9.4pt; }
+  h2 { break-after: avoid; font-size: 11.2pt; margin: 10pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 1.2px solid #2b5797; color: #2b5797; }
+  h3 { font-size: 9.8pt; margin: 6pt 0 2pt; }
+  p { margin: 0 0 4.5pt; text-align: justify; }
+  ul { margin: 0 0 4.5pt; padding-left: 14pt; }
+  li { margin-bottom: 1.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 3pt 0 6pt; font-size: 8.7pt; }
+  th, td { border: 0.8px solid #b9c3d1; padding: 2.2pt 4pt; text-align: left; vertical-align: top; }
+  th { background: #e8eef7; }
+  code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f2f4f7; padding: 0 2px; border-radius: 2px; }
+  pre { font-family: Consolas, monospace; font-size: 8.2pt; background: #f4f6f9; border: 0.8px solid #d5dbe4; padding: 4pt 6pt; margin: 3pt 0 6pt; white-space: pre-wrap; }
+  figure { margin: 4pt 0 6pt; text-align: center; }
+  figcaption { font-size: 8.4pt; color: #555; margin-top: 2pt; }
+  .two { display: flex; gap: 12pt; }
+  .two > div { flex: 1; }
+  .avoid { break-inside: avoid; }
+  tr { break-inside: avoid; }
+  .ph { background: #fff3c4; }
+</style>
+</head>
+<body>
+
+<h1>Smart Trip Planner</h1>
+<p class="sub">Service Design and Engineering 2026/2027 – Final Project (individual) · <span class="ph">[Student name, student ID]</span><br>
+Repository: <span class="ph">[GitHub URL]</span> · API documentation: <code>docs/api/</code> (OpenAPI 3) and Swagger UI at <code>http://localhost:8000/docs</code></p>
+
+<h2>1. Problem, users and main scenario</h2>
+<p>Visitors planning a short city break usually check the weather forecast, a map and a list of sights in separate places,
+then fit them together by hand. When rain is forecast for one day, they have to move every outdoor visit themselves.
+The <b>Smart Trip Planner</b> does this work for them. The traveller gives a city, a start date, a number of days (1–7)
+and a few interests (culture, history, nature, family, sightseeing). The system returns a day-by-day itinerary that puts
+parks, viewpoints and monuments on the sunniest days and museums or galleries on the rainy ones. Each day is ordered as a
+short walking route within a daily time budget. Because forecasts change, a saved plan can be <b>refreshed</b>, and the
+system reports which days changed.</p>
+<p><b>Intended users:</b> tourists and students visiting a city for a few days, such as Erasmus students arriving in Trento.
+<b>Why services:</b> the problem combines independent capabilities (geocoding, places of interest, weather, scoring rules,
+identity, persistence) that change at different rates and depend on unreliable third-party APIs. Isolating each one behind
+its own API lets an external provider be replaced, cached or mocked without touching the planning logic. The planning rules
+can also be reused by other clients, for example a chatbot.</p>
+
+<h2>2. Architecture</h2>
+<figure class="avoid">
+<svg viewBox="0 0 720 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="11">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#444"/></marker>
+  </defs>
+  <!-- layer bands -->
+  <g font-weight="600" font-size="10.5" fill="#2b5797">
+    <rect x="0" y="40" width="720" height="58" fill="#e9f0fb"/><text x="8" y="56">PROCESS-CENTRIC</text>
+    <rect x="0" y="102" width="720" height="58" fill="#eef7ee"/><text x="8" y="118">BUSINESS LOGIC</text>
+    <rect x="0" y="164" width="720" height="58" fill="#fdf5e6"/><text x="8" y="180">DATA</text>
+    <rect x="0" y="226" width="720" height="58" fill="#f6eefa"/><text x="8" y="242">ADAPTER</text>
+  </g>
+  <!-- client -->
+  <rect x="290" y="4" width="140" height="26" rx="5" fill="#fff" stroke="#444"/>
+  <text x="360" y="21" text-anchor="middle">CLI  tripcli.py</text>
+  <line x1="360" y1="30" x2="360" y2="52" stroke="#444" marker-end="url(#a)"/>
+  <text x="368" y="45" font-size="9" fill="#555">REST/JSON + Bearer JWT</text>
+  <!-- process -->
+  <rect x="270" y="54" width="180" height="36" rx="6" fill="#fff" stroke="#2b5797" stroke-width="1.6"/>
+  <text x="360" y="70" text-anchor="middle" font-weight="600">process-trip  :8000</text>
+  <text x="360" y="83" text-anchor="middle" font-size="9.5" fill="#444">plan trip · refresh plan · my plans</text>
+  <!-- logic -->
+  <rect x="130" y="116" width="150" height="36" rx="6" fill="#fff" stroke="#3a8a3a" stroke-width="1.4"/>
+  <text x="205" y="132" text-anchor="middle" font-weight="600">logic-auth  :8001</text>
+  <text x="205" y="145" text-anchor="middle" font-size="9.5" fill="#444">PBKDF2 · JWT · introspect</text>
+  <rect x="440" y="116" width="170" height="36" rx="6" fill="#fff" stroke="#3a8a3a" stroke-width="1.4"/>
+  <text x="525" y="132" text-anchor="middle" font-weight="600">logic-planner  :8003</text>
+  <text x="525" y="145" text-anchor="middle" font-size="9.5" fill="#444">day scores · itineraries</text>
+  <!-- data -->
+  <rect x="200" y="178" width="160" height="36" rx="6" fill="#fff" stroke="#c48a1a" stroke-width="1.4"/>
+  <text x="280" y="194" text-anchor="middle" font-weight="600">data-store  :8002</text>
+  <text x="280" y="207" text-anchor="middle" font-size="9.5" fill="#444">users · trips (SQLite)</text>
+  <!-- adapters -->
+  <rect x="330" y="240" width="150" height="36" rx="6" fill="#fff" stroke="#8a4aa8" stroke-width="1.4"/>
+  <text x="405" y="256" text-anchor="middle" font-weight="600">adapter-geo  :8004</text>
+  <text x="405" y="269" text-anchor="middle" font-size="9.5" fill="#444">geocode · POIs · cache</text>
+  <rect x="520" y="240" width="170" height="36" rx="6" fill="#fff" stroke="#8a4aa8" stroke-width="1.4"/>
+  <text x="605" y="256" text-anchor="middle" font-weight="600">adapter-weather  :8005</text>
+  <text x="605" y="269" text-anchor="middle" font-size="9.5" fill="#444">daily forecast</text>
+  <!-- external -->
+  <g font-size="9.8">
+    <rect x="300" y="300" width="210" height="24" rx="4" fill="#f3f3f3" stroke="#888" stroke-dasharray="4 3"/>
+    <text x="405" y="316" text-anchor="middle">OSM Nominatim · Overpass (3 mirrors)</text>
+    <rect x="545" y="300" width="120" height="24" rx="4" fill="#f3f3f3" stroke="#888" stroke-dasharray="4 3"/>
+    <text x="605" y="316" text-anchor="middle">Open-Meteo</text>
+    <text x="8" y="316" font-weight="600" fill="#666">EXTERNAL</text>
+  </g>
+  <!-- edges from process -->
+  <g stroke="#444" fill="none" marker-end="url(#a)">
+    <path d="M282,90 L222,116"/>
+    <path d="M438,90 L505,116"/>
+    <path d="M320,90 L290,178"/>
+    <path d="M390,90 L405,240"/>
+    <path d="M450,72 H655 V240"/>
+    <path d="M205,152 L250,178"/>
+    <path d="M405,276 L405,300"/>
+    <path d="M605,276 L605,300"/>
+  </g>
+  <text x="196" y="170" font-size="9" fill="#555">users</text>
+</svg>
+<figcaption>Figure 1. Six containerised REST services in four layers. Solid arrows are synchronous HTTP/JSON calls; only
+<code>process-trip</code> is exposed to clients. <code>logic-auth</code> reaches persistence through <code>data-store</code>'s API, never through its database.</figcaption>
+</figure>
+
+<table>
+<tr><th style="width:17%">Service</th><th style="width:15%">Layer</th><th>Responsibility and main endpoints</th></tr>
+<tr><td><code>process-trip</code></td><td>Process-centric</td><td>Public API. <code>POST /auth/register</code>, <code>/auth/login</code>; <code>GET|POST /plans</code>, <code>GET|DELETE /plans/{id}</code>, <code>POST /plans/{id}/refresh</code>. Authenticates each call, enforces plan ownership (403) and composes the other services.</td></tr>
+<tr><td><code>logic-planner</code></td><td>Business logic</td><td>Stateless, pure functions. <code>POST /scores</code> turns a forecast into a 0–100 outdoor score per day (rain probability and amount, wind, temperature, thunder or snow). <code>POST /itineraries</code> ranks POIs by interest and notability, sends outdoor ones to the best days and indoor ones to the worst, orders stops by nearest neighbour, and enforces a daily time budget.</td></tr>
+<tr><td><code>logic-auth</code></td><td>Business logic</td><td>Identity rules. <code>POST /users</code> (PBKDF2-SHA256 with salt), <code>POST /tokens</code> (HS256 JWT, 60 min), <code>POST /introspect</code> (RFC 7662 style). Other services never handle passwords or secrets.</td></tr>
+<tr><td><code>data-store</code></td><td>Data</td><td>CRUD over users and trips (SQLite, JSON documents). Uses HTTP semantics from the REST labs: <code>Location</code> header on 201, <code>ETag</code>/<code>Last-Modified</code>, conditional <code>GET</code> (304), <code>HEAD</code>, idempotent <code>PUT</code> with <code>If-Match</code> (412 on conflict), 409 for duplicate users.</td></tr>
+<tr><td><code>adapter-geo</code></td><td>Adapter</td><td><code>GET /geocode</code> (Nominatim, fallback Open-Meteo geocoding). <code>GET /pois</code> (Overpass QL query sent to 3 mirrors in parallel). Normalises OSM tags into <code>{id, name, category, lat, lon, notable}</code>.</td></tr>
+<tr><td><code>adapter-weather</code></td><td>Adapter</td><td><code>GET /forecast</code>: daily Open-Meteo forecast (max 16 days ahead), normalised to <code>{date, weather_code, summary, tmax, tmin, precip_prob, precip_mm, wind_kmh}</code>.</td></tr>
+</table>
+
+<h2>3. Process-centric services and orchestration scenarios</h2>
+<div class="avoid">
+<h3>Scenario 1: plan a trip (<code>POST /plans</code>)</h3>
+<pre>0  logic-auth      POST /introspect   token -> user
+1  adapter-geo     GET  /geocode      city -> lat/lon
+2a adapter-weather GET  /forecast   ┐ parallel
+2b adapter-geo     GET  /pois       ┘ (asyncio.gather)
+3  logic-planner   POST /scores       forecast -> scores
+4  logic-planner   POST /itineraries  POIs x scores -> days
+5  data-store      POST /trips        persist, 201 + id</pre>
+<h3>Scenario 2: refresh a plan (<code>POST /plans/{id}/refresh</code>)</h3>
+<pre>0  logic-auth      POST /introspect
+1  data-store      GET  /trips/{id}   owner check, ETag
+2  adapter-weather GET  /forecast     latest forecast
+3  logic-planner   POST /scores
+4  logic-planner   POST /itineraries  same POIs, new scores
+5  data-store      PUT  /trips/{id}   If-Match: &lt;ETag&gt;</pre>
+</div>
+<p>Scenario 1 combines sequential and parallel calls across all four lower layers: the geocode result is needed first, then
+weather and POIs are fetched concurrently because they do not depend on each other. Its result joins data from five services
+into one response. Scenario 2 reuses the same building blocks in a different flow: it reads the stored POIs instead of
+calling Overpass again, uses optimistic locking so a concurrent change is reported as 409 rather than overwritten, and returns
+the list of days whose label or stops changed. Every <code>/plans</code> response includes an <code>orchestration</code>
+trace (step, service, call, HTTP status, ms), and the CLI prints it, so the composition can be seen in the live demo.</p>
+<p><b>Failure handling.</b> The orchestrator maps downstream failures to clear public errors: connection failure → 503 naming
+the service, unexpected status → 502, unknown city → 404, forecast range → 422. Weather is treated as optional: if
+<code>adapter-weather</code> fails, the plan is still built with neutral scores and a warning. POIs are required, so their
+reliability is handled inside the adapter (next section).</p>
+
+<h2>4. External services and data sources</h2>
+<table class="avoid">
+<tr><th style="width:22%">Source</th><th style="width:18%">Used by</th><th>Role, and how the adapter protects the rest of the system</th></tr>
+<tr><td>Open-Meteo Forecast API</td><td>adapter-weather</td><td>Daily weather codes, temperatures, precipitation and wind. No API key. Converts WMO weather codes into readable summaries.</td></tr>
+<tr><td>OSM Nominatim</td><td>adapter-geo</td><td>City name → coordinates and country. Sends an identifying User-Agent as the usage policy requires. Results are cached; Open-Meteo geocoding is the fallback.</td></tr>
+<tr><td>OSM Overpass API</td><td>adapter-geo</td><td>Named museums, galleries, castles, monuments, viewpoints, parks and similar places within 2.5 km. Public mirrors often take 30–60 s, so the query goes to 3 mirrors in parallel and the first valid answer wins (Overpass reports its own timeouts as HTTP 200 with a <code>remark</code>, which the adapter treats as a failure). The answer is cached for 7 days. If no answer arrives within 20 s, the adapter serves a bundled OSM snapshot (marked <code>source: fixture</code>) while the fetch keeps running in the background to fill the cache.</td></tr>
+</table>
+<p>None of the consumers see provider-specific formats. Replacing Overpass with another POI provider would only change
+<code>adapter-geo</code>.</p>
+
+<h2>5. Technologies, deployment and execution</h2>
+<ul>
+<li><b>Implementation:</b> Python 3.11, FastAPI and Pydantic. Request and response schemas are declared as models, so every service
+publishes an OpenAPI 3 document and Swagger UI automatically. <code>httpx</code> handles service-to-service calls (async in
+the orchestrator), PyJWT handles tokens, and SQLite stores data. The CLI uses only the Python standard library.</li>
+<li><b>Interfaces:</b> REST over HTTP with JSON. Resources are nouns, standard verbs and status codes are used, and representative
+examples are embedded in the schemas. Error bodies use the form <code>{"detail": ...}</code>. Exported specifications are in
+<code>docs/api/*.json</code>.</li>
+<li><b>Deployment:</b> one Docker image per service (<code>python:3.11-slim</code>, with a health check), wired by
+<code>docker-compose.yml</code> on a private network. Health-gated <code>depends_on</code> sets the start order, and named volumes
+hold the database and POI cache. Configuration comes from environment variables (service URLs, JWT secret, offline mode).</li>
+<li><b>Quality:</b> 31 pytest tests. Each service has unit tests, and the orchestrator is tested with every downstream service
+replaced by <code>httpx.MockTransport</code> (full call sequence, 401/403/404, refresh diff, weather outage, unreachable service → 503). GitHub Actions runs the tests
+per service, then builds the stack in offline mode and runs <code>scripts/smoke_test.sh</code> end to end.</li>
+</ul>
+<pre>git clone <span class="ph">[GitHub URL]</span> &amp;&amp; cd smart-trip-planner
+docker compose up --build -d --wait            # OFFLINE=1 to run without external APIs
+python cli/tripcli.py register alice  &amp;&amp;  python cli/tripcli.py login alice
+python cli/tripcli.py plan Trento --days 3 --interests culture nature
+python cli/tripcli.py list  |  show 1  |  refresh 1  |  delete 1
+bash scripts/smoke_test.sh                     # full end-to-end check of both scenarios</pre>
+
+<h2>6. Design decisions and limitations</h2>
+<ul>
+<li><b>Authentication is a business service, not a gateway feature.</b> Tokens are checked through <code>logic-auth /introspect</code>,
+so the JWT secret lives in one service and the orchestrator stays stateless. This adds one extra call per request (≈2–3 ms locally).</li>
+<li><b>Planning logic is pure and stateless</b>, so it can be tested and scaled independently and reused by other process services.</li>
+<li><b>The data service exposes documents, not tables.</b> A plan is stored as one JSON document with an ETag, which matches how the
+process layer reads and replaces it and makes optimistic locking straightforward.</li>
+<li><b>Limitations:</b> SQLite allows a single writer, so a production deployment would switch to PostgreSQL behind the same API.
+Walking distances are straight-line estimates. Opening hours are not considered. The live demo depends on the public Overpass
+mirrors, which is why the system falls back to snapshots and a cache.</li>
+</ul>
+
+</body>
+</html>

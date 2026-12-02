@@ -1,0 +1,74 @@
+# Smart Trip Planner - one command deployment:  docker compose up --build
+# Only process-trip (8000) is the public API; the other ports are published on
+# localhost so each service's Swagger UI can be inspected during the demo.
+x-service: &service
+  restart: unless-stopped
+  networks: [backend]
+
+services:
+  # ---------------- Adapter layer
+  adapter-geo:
+    <<: *service
+    build: ./services/adapter-geo
+    environment:
+      GEO_OFFLINE: ${OFFLINE:-0}
+      CACHE_DIR: /cache
+    volumes: [geo-cache:/cache]
+    ports: ["127.0.0.1:8004:8000"]
+
+  adapter-weather:
+    <<: *service
+    build: ./services/adapter-weather
+    environment:
+      WEATHER_OFFLINE: ${OFFLINE:-0}
+    ports: ["127.0.0.1:8005:8000"]
+
+  # ---------------- Data layer
+  data-store:
+    <<: *service
+    build: ./services/data-store
+    environment:
+      DB_PATH: /data/trips.db
+    volumes: [trip-data:/data]
+    ports: ["127.0.0.1:8002:8000"]
+
+  # ---------------- Business logic layer
+  logic-auth:
+    <<: *service
+    build: ./services/logic-auth
+    environment:
+      DATA_URL: http://data-store:8000
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      JWT_TTL_MIN: "60"
+    depends_on:
+      data-store: {condition: service_healthy}
+    ports: ["127.0.0.1:8001:8000"]
+
+  logic-planner:
+    <<: *service
+    build: ./services/logic-planner
+    ports: ["127.0.0.1:8003:8000"]
+
+  # ---------------- Process-centric layer (public API)
+  process-trip:
+    <<: *service
+    build: ./services/process-trip
+    environment:
+      AUTH_URL: http://logic-auth:8000
+      DATA_URL: http://data-store:8000
+      PLANNER_URL: http://logic-planner:8000
+      GEO_URL: http://adapter-geo:8000
+      WEATHER_URL: http://adapter-weather:8000
+    depends_on:
+      logic-auth: {condition: service_healthy}
+      logic-planner: {condition: service_healthy}
+      adapter-geo: {condition: service_healthy}
+      adapter-weather: {condition: service_healthy}
+    ports: ["8000:8000"]
+
+networks:
+  backend: {}
+
+volumes:
+  trip-data: {}
+  geo-cache: {}

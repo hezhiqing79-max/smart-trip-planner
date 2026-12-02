@@ -1,0 +1,1625 @@
+{
+"place": {
+"name": "Trento",
+"display_name": "Trento, Territorio Val d'Adige, Provincia di Trento, Trentino-Alto Adige/Südtirol, Italia",
+"country": "Italia",
+"lat": 46.0664228,
+"lon": 11.1257601
+},
+"elements": [
+{
+"type": "node",
+"id": 267234391,
+"lat": 46.0674841,
+"lon": 11.1218796,
+"tags": {
+"name": "Museo Diocesano Tridentino",
+"tourism": "museum",
+"wikidata": "Q3868343"
+}
+},
+{
+"type": "node",
+"id": 428670460,
+"lat": 46.0506182,
+"lon": 11.1401167,
+"tags": {
+"historic": "ruins",
+"name": "Torretta Circolare"
+}
+},
+{
+"type": "node",
+"id": 446773163,
+"lat": 46.0717599,
+"lon": 11.113531,
+"tags": {
+"name": "Le Gallerie",
+"tourism": "museum",
+"wikidata": "Q27031421",
+"wikipedia": "it:Gallerie di Piedicastello"
+}
+},
+{
+"type": "node",
+"id": 559245410,
+"lat": 46.0651427,
+"lon": 11.1025212,
+"tags": {
+"name": "Busa dei Orsi",
+"tourism": "viewpoint"
+}
+},
+{
+"type": "node",
+"id": 930522302,
+"lat": 46.0721553,
+"lon": 11.1201378,
+"tags": {
+"historic": "memorial",
+"name": "Giacomo Bresadola",
+"wikidata": "Q29883829"
+}
+},
+{
+"type": "node",
+"id": 930522360,
+"lat": 46.0720379,
+"lon": 11.1202456,
+"tags": {
+"historic": "memorial",
+"name": "Giosuè Carducci",
+"wikidata": "Q29883817"
+}
+},
+{
+"type": "node",
+"id": 930522432,
+"lat": 46.0721595,
+"lon": 11.1205151,
+"tags": {
+"historic": "memorial",
+"name": "Antonio Gazzoletti",
+"wikidata": "Q29883824"
+}
+},
+{
+"type": "node",
+"id": 930522481,
+"lat": 46.0717559,
+"lon": 11.1198855,
+"tags": {
+"historic": "memorial",
+"name": "Giuseppe Verdi",
+"wikidata": "Q29883823"
+}
+},
+{
+"type": "node",
+"id": 936516624,
+"lat": 46.070551,
+"lon": 11.1213605,
+"tags": {
+"historic": "memorial",
+"name": "Giovanni Canestrini",
+"wikidata": "Q29883827"
+}
+},
+{
+"type": "node",
+"id": 950503722,
+"lat": 46.0712885,
+"lon": 11.120702,
+"tags": {
+"historic": "memorial",
+"name": "Guglielmo Ranzi",
+"wikidata": "Q29896750"
+}
+},
+{
+"type": "node",
+"id": 950503737,
+"lat": 46.0704366,
+"lon": 11.1205736,
+"tags": {
+"historic": "memorial",
+"name": "Famiglia Trentina",
+"wikidata": "Q27991228"
+}
+},
+{
+"type": "node",
+"id": 950503807,
+"lat": 46.0709691,
+"lon": 11.1206415,
+"tags": {
+"historic": "memorial",
+"name": "Eusebio Francesco Chini",
+"wikidata": "Q27991226"
+}
+},
+{
+"type": "node",
+"id": 959911027,
+"lat": 46.0717786,
+"lon": 11.1211088,
+"tags": {
+"historic": "memorial",
+"name": "Giovanni Prati",
+"wikidata": "Q29883820"
+}
+},
+{
+"type": "node",
+"id": 966971024,
+"lat": 46.0719261,
+"lon": 11.1209226,
+"tags": {
+"historic": "memorial",
+"name": "Luigi Negrelli",
+"wikidata": "Q27991225"
+}
+},
+{
+"type": "node",
+"id": 975288310,
+"lat": 46.0684631,
+"lon": 11.1212198,
+"tags": {
+"name": "Galleria Civica",
+"tourism": "gallery",
+"wikidata": "Q17631147",
+"wikipedia": "it:Galleria civica di Trento"
+}
+},
+{
+"type": "node",
+"id": 2226304419,
+"lat": 46.068643,
+"lon": 11.1237181,
+"tags": {
+"name": "Cappella del Simonino",
+"tourism": "attraction",
+"wikidata": "Q97581393"
+}
+},
+{
+"type": "node",
+"id": 4246462921,
+"lat": 46.0714135,
+"lon": 11.1335073,
+"tags": {
+"name": "Belvedere di Villa Sant'Ignazio",
+"tourism": "viewpoint"
+}
+},
+{
+"type": "node",
+"id": 5060180851,
+"lat": 46.064986,
+"lon": 11.1024013,
+"tags": {
+"name": "Busa dei Orsi",
+"tourism": "viewpoint"
+}
+},
+{
+"type": "node",
+"id": 5060180852,
+"lat": 46.0648902,
+"lon": 11.1023135,
+"tags": {
+"name": "Busa dei Orsi",
+"tourism": "viewpoint"
+}
+},
+{
+"type": "node",
+"id": 5680205931,
+"lat": 46.0734859,
+"lon": 11.1511918,
+"tags": {
+"name": "Orrido di Ponte Alto",
+"tourism": "attraction",
+"wikidata": "Q64627094"
+}
+},
+{
+"type": "node",
+"id": 8758969463,
+"lat": 46.0744936,
+"lon": 11.1204601,
+"tags": {
+"historic": "locomotive",
+"name": "Locomotiva 625.011",
+"tourism": "attraction"
+}
+},
+{
+"type": "node",
+"id": 10701711613,
+"lat": 46.0714199,
+"lon": 11.1264841,
+"tags": {
+"name": "Museo del Castello del Buonconsiglio",
+"tourism": "museum",
+"wikidata": "Q3868449"
+}
+},
+{
+"type": "node",
+"id": 10901243148,
+"lat": 46.0714592,
+"lon": 11.126896,
+"tags": {
+"name": "Loggia Veneziana",
+"tourism": "viewpoint"
+}
+},
+{
+"type": "node",
+"id": 10923519016,
+"lat": 46.0707051,
+"lon": 11.1274905,
+"tags": {
+"historic": "prison",
+"name": "Celle dei Martiri",
+"tourism": "attraction"
+}
+},
+{
+"type": "node",
+"id": 13990384642,
+"lat": 46.0653065,
+"lon": 11.1541499,
+"tags": {
+"historic": "monument",
+"name": "Ai Caduti di tutte le Guerre"
+}
+},
+{
+"type": "way",
+"id": 23058921,
+"center": {
+"lat": 46.0685075,
+"lon": 11.1282695
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino piazza Venezia",
+"wikidata": "Q47906581"
+}
+},
+{
+"type": "way",
+"id": 23298306,
+"center": {
+"lat": 46.0713731,
+"lon": 11.1407821
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Carlo Bertotti"
+}
+},
+{
+"type": "way",
+"id": 23854747,
+"center": {
+"lat": 46.0758472,
+"lon": 11.1234115
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino di Piazza Centa"
+}
+},
+{
+"type": "way",
+"id": 24479767,
+"center": {
+"lat": 46.077107,
+"lon": 11.1195657
+},
+"tags": {
+"leisure": "park",
+"name": "Piazza General Antonio Cantore"
+}
+},
+{
+"type": "way",
+"id": 24573531,
+"center": {
+"lat": 46.0675094,
+"lon": 11.1214986
+},
+"tags": {
+"historic": "yes",
+"name": "Fontana del Nettuno",
+"tourism": "attraction",
+"wikidata": "Q1977844",
+"wikipedia": "it:Fontana del Nettuno (Trento)"
+}
+},
+{
+"type": "way",
+"id": 24615058,
+"center": {
+"lat": 46.0486805,
+"lon": 11.1237216
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Rita Levi Montalcini"
+}
+},
+{
+"type": "way",
+"id": 24695744,
+"center": {
+"lat": 46.0662696,
+"lon": 11.1254054
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Giovanni Battista Garzetti"
+}
+},
+{
+"type": "way",
+"id": 24771371,
+"center": {
+"lat": 46.0727407,
+"lon": 11.1268513
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino della Predara"
+}
+},
+{
+"type": "way",
+"id": 24772516,
+"center": {
+"lat": 46.0574395,
+"lon": 11.1253689
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Fratelli Bernardi"
+}
+},
+{
+"type": "way",
+"id": 24785843,
+"center": {
+"lat": 46.0672493,
+"lon": 11.1220068
+},
+"tags": {
+"historic": "castle",
+"name": "Palazzo Pretorio",
+"wikidata": "Q26997946",
+"wikipedia": "it:Palazzo Pretorio (Trento)"
+}
+},
+{
+"type": "way",
+"id": 24860810,
+"center": {
+"lat": 46.0548945,
+"lon": 11.1256328
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Alexander Langer"
+}
+},
+{
+"type": "way",
+"id": 24875160,
+"center": {
+"lat": 46.0521963,
+"lon": 11.1153328
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino del Maso Smalz"
+}
+},
+{
+"type": "way",
+"id": 24875310,
+"center": {
+"lat": 46.0631666,
+"lon": 11.1137676
+},
+"tags": {
+"name": "Palazzo delle Albere",
+"tourism": "museum",
+"wikidata": "Q3891498",
+"wikipedia": "it:Palazzo delle Albere"
+}
+},
+{
+"type": "way",
+"id": 24875618,
+"center": {
+"lat": 46.0801465,
+"lon": 11.1143754
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Massimiliano I d'Asburgo"
+}
+},
+{
+"type": "way",
+"id": 24875656,
+"center": {
+"lat": 46.0584061,
+"lon": 11.1176606
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino di Maso Ginocchio"
+}
+},
+{
+"type": "way",
+"id": 24876640,
+"center": {
+"lat": 46.0571641,
+"lon": 11.1261375
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Ines Pisoni"
+}
+},
+{
+"type": "way",
+"id": 24915520,
+"center": {
+"lat": 46.069794,
+"lon": 11.126158
+},
+"tags": {
+"leisure": "garden",
+"name": "Giardino di San Marco"
+}
+},
+{
+"type": "way",
+"id": 24915539,
+"center": {
+"lat": 46.0633634,
+"lon": 11.1262856
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Aleksandr Isaevič Solženicyn"
+}
+},
+{
+"type": "way",
+"id": 24915570,
+"center": {
+"lat": 46.0631753,
+"lon": 11.1241492
+},
+"tags": {
+"leisure": "garden",
+"name": "Giardino Martino Martini"
+}
+},
+{
+"type": "way",
+"id": 30791982,
+"center": {
+"lat": 46.0668984,
+"lon": 11.121569
+},
+"tags": {
+"historic": "church",
+"name": "Cattedrale di San Vigilio",
+"tourism": "attraction",
+"wikidata": "Q621060",
+"wikipedia": "it:Cattedrale di San Vigilio"
+}
+},
+{
+"type": "way",
+"id": 35669943,
+"center": {
+"lat": 46.0515209,
+"lon": 11.1250486
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Maria Teresa d'Asburgo"
+}
+},
+{
+"type": "way",
+"id": 37458925,
+"center": {
+"lat": 46.0686481,
+"lon": 11.119668
+},
+"tags": {
+"historic": "church",
+"name": "Chiesa di Santa Maria Maggiore",
+"tourism": "attraction",
+"wikidata": "Q3673483",
+"wikipedia": "it:Chiesa di Santa Maria Maggiore (Trento)"
+}
+},
+{
+"type": "way",
+"id": 37858101,
+"center": {
+"lat": 46.0651139,
+"lon": 11.1249612
+},
+"tags": {
+"name": "Palazzo Arcivescovile",
+"tourism": "attraction",
+"wikidata": "Q63256251",
+"wikipedia": "it:Palazzo Arcivescovile (Trento)"
+}
+},
+{
+"type": "way",
+"id": 38036656,
+"center": {
+"lat": 46.0651433,
+"lon": 11.1230329
+},
+"tags": {
+"historic": "yes",
+"name": "Torrione Madruzziano",
+"tourism": "attraction",
+"wikidata": "Q29898261"
+}
+},
+{
+"type": "way",
+"id": 38038138,
+"center": {
+"lat": 46.0693742,
+"lon": 11.1229761
+},
+"tags": {
+"historic": "yes",
+"name": "Teatro Sociale",
+"tourism": "attraction",
+"wikidata": "Q27868847",
+"wikipedia": "it:Teatro Sociale (Trento)"
+}
+},
+{
+"type": "way",
+"id": 48555177,
+"center": {
+"lat": 46.0749987,
+"lon": 11.1145266
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino del Moschen"
+}
+},
+{
+"type": "way",
+"id": 53571192,
+"center": {
+"lat": 46.0613157,
+"lon": 11.1502668
+},
+"tags": {
+"leisure": "park",
+"name": "Parco di Graffiano"
+}
+},
+{
+"type": "way",
+"id": 53871686,
+"center": {
+"lat": 46.0484774,
+"lon": 11.1444728
+},
+"tags": {
+"leisure": "park",
+"name": "Parco Villa de Mersi"
+}
+},
+{
+"type": "way",
+"id": 56452348,
+"center": {
+"lat": 46.0515845,
+"lon": 11.1316136
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Enrico Pruner"
+}
+},
+{
+"type": "way",
+"id": 56755371,
+"center": {
+"lat": 46.049749,
+"lon": 11.1301025
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino degli Alpini"
+}
+},
+{
+"type": "way",
+"id": 66615917,
+"center": {
+"lat": 46.0669839,
+"lon": 11.1300963
+},
+"tags": {
+"name": "Villa Moggioli",
+"tourism": "attraction"
+}
+},
+{
+"type": "way",
+"id": 66648553,
+"center": {
+"lat": 46.0633898,
+"lon": 11.1247877
+},
+"tags": {
+"leisure": "garden",
+"name": "Giardino Jan Palach"
+}
+},
+{
+"type": "way",
+"id": 67197058,
+"center": {
+"lat": 46.0661178,
+"lon": 11.1225517
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Larcher Fogazzaro",
+"tourism": "attraction",
+"wikidata": "Q124027819"
+}
+},
+{
+"type": "way",
+"id": 67214964,
+"center": {
+"lat": 46.067515,
+"lon": 11.1219786
+},
+"tags": {
+"historic": "yes",
+"name": "Torre Civica",
+"tourism": "attraction",
+"wikidata": "Q22305527",
+"wikipedia": "it:Torre Civica (Trento)"
+}
+},
+{
+"type": "way",
+"id": 71848456,
+"center": {
+"lat": 46.0670385,
+"lon": 11.1253593
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Lodron",
+"tourism": "attraction"
+}
+},
+{
+"type": "way",
+"id": 72225098,
+"center": {
+"lat": 46.0710771,
+"lon": 11.1273049
+},
+"tags": {
+"leisure": "garden",
+"name": "Cortile dei leoni"
+}
+},
+{
+"type": "way",
+"id": 72832332,
+"center": {
+"lat": 46.0677284,
+"lon": 11.1217058
+},
+"tags": {
+"historic": "yes",
+"name": "Case Rella e Cazuffi",
+"tourism": "attraction",
+"wikidata": "Q3661624",
+"wikipedia": "it:Case Cazuffi-Rella"
+}
+},
+{
+"type": "way",
+"id": 72832367,
+"center": {
+"lat": 46.0673582,
+"lon": 11.1208091
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Balduini",
+"tourism": "attraction",
+"wikidata": "Q108909001",
+"wikipedia": "it:Casa Balduini"
+}
+},
+{
+"type": "way",
+"id": 72832406,
+"center": {
+"lat": 46.0691408,
+"lon": 11.1209388
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Geremia",
+"tourism": "attraction",
+"wikidata": "Q27989741",
+"wikipedia": "it:Palazzo Geremia"
+}
+},
+{
+"type": "way",
+"id": 73917492,
+"center": {
+"lat": 46.0697801,
+"lon": 11.1184812
+},
+"tags": {
+"historic": "yes",
+"name": "Torre Vanga",
+"tourism": "attraction",
+"wikidata": "Q22222877",
+"wikipedia": "it:Torre Vanga"
+}
+},
+{
+"type": "way",
+"id": 74199061,
+"center": {
+"lat": 46.0681791,
+"lon": 11.1206568
+},
+"tags": {
+"historic": "yes",
+"name": "Torre della Tromba",
+"tourism": "attraction",
+"wikidata": "Q21540354"
+}
+},
+{
+"type": "way",
+"id": 74207625,
+"center": {
+"lat": 46.0687344,
+"lon": 11.1209953
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Quetta - Alberti Colico",
+"tourism": "attraction",
+"wikidata": "Q108908856",
+"wikipedia": "it:Palazzo Quetta - Alberti Colico"
+}
+},
+{
+"type": "way",
+"id": 74440454,
+"center": {
+"lat": 46.0662931,
+"lon": 11.1239569
+},
+"tags": {
+"historic": "yes",
+"name": "Torre del Massarello",
+"tourism": "attraction",
+"wikidata": "Q111188720",
+"wikipedia": "it:Torre del Massarello"
+}
+},
+{
+"type": "way",
+"id": 74502612,
+"center": {
+"lat": 46.0689456,
+"lon": 11.1227469
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Cazuffi",
+"tourism": "attraction",
+"wikidata": "Q108909284",
+"wikipedia": "it:Palazzo Cazuffi"
+}
+},
+{
+"type": "way",
+"id": 75255319,
+"center": {
+"lat": 46.0864927,
+"lon": 11.1208874
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Mattia Giosafat"
+}
+},
+{
+"type": "way",
+"id": 75417911,
+"center": {
+"lat": 46.0684706,
+"lon": 11.1227207
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Tabarelli",
+"tourism": "attraction",
+"wikidata": "Q110737596",
+"wikipedia": "it:Palazzo Tabarelli"
+}
+},
+{
+"type": "way",
+"id": 79492532,
+"center": {
+"lat": 46.0686647,
+"lon": 11.1233056
+},
+"tags": {
+"historic": "yes",
+"name": "Mirana-Galasso",
+"tourism": "attraction",
+"wikidata": "Q117193396"
+}
+},
+{
+"type": "way",
+"id": 80300634,
+"center": {
+"lat": 46.070008,
+"lon": 11.1232688
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Saracini Cresseri",
+"tourism": "attraction",
+"wikidata": "Q99696256"
+}
+},
+{
+"type": "way",
+"id": 80300636,
+"center": {
+"lat": 46.0701057,
+"lon": 11.1230276
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Trentini",
+"tourism": "attraction",
+"wikidata": "Q55094528",
+"wikipedia": "it:Palazzo Trentini"
+}
+},
+{
+"type": "way",
+"id": 80562916,
+"center": {
+"lat": 46.0669405,
+"lon": 11.1224683
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Calepini",
+"tourism": "attraction",
+"wikidata": "Q111103620"
+}
+},
+{
+"type": "way",
+"id": 80767268,
+"center": {
+"lat": 46.0694606,
+"lon": 11.1213733
+},
+"tags": {
+"historic": "yes",
+"name": "Torre Mirana",
+"tourism": "attraction",
+"wikidata": "Q27994507"
+}
+},
+{
+"type": "way",
+"id": 83054229,
+"center": {
+"lat": 46.0699793,
+"lon": 11.1220924
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Fugger Galasso",
+"tourism": "attraction",
+"wikidata": "Q63758828",
+"wikipedia": "it:Palazzo Fugger-Galasso"
+}
+},
+{
+"type": "way",
+"id": 85442201,
+"center": {
+"lat": 46.0702158,
+"lon": 11.1247663
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Del Monte",
+"tourism": "attraction",
+"wikidata": "Q108909268",
+"wikipedia": "it:Palazzo Del Monte (Trento)"
+}
+},
+{
+"type": "way",
+"id": 94530812,
+"center": {
+"lat": 46.0700267,
+"lon": 11.1237124
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Salvadori",
+"tourism": "attraction",
+"wikidata": "Q7127005",
+"wikipedia": "en:Palazzo Salvadori, Trento"
+}
+},
+{
+"type": "way",
+"id": 100269149,
+"center": {
+"lat": 46.0727757,
+"lon": 11.1494472
+},
+"tags": {
+"historic": "castle",
+"name": "Villa Madruzzo",
+"wikidata": "Q60841731",
+"wikipedia": "it:Villa Madruzzo"
+}
+},
+{
+"type": "way",
+"id": 115884849,
+"center": {
+"lat": 46.0731905,
+"lon": 11.1131017
+},
+"tags": {
+"historic": "monument",
+"name": "Mausoleo di Cesare Battisti",
+"tourism": "attraction",
+"wikidata": "Q3852980",
+"wikipedia": "it:Mausoleo di Cesare Battisti"
+}
+},
+{
+"type": "way",
+"id": 122270403,
+"center": {
+"lat": 46.0737705,
+"lon": 11.1283956
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino della Cervara"
+}
+},
+{
+"type": "way",
+"id": 127075228,
+"center": {
+"lat": 46.0514625,
+"lon": 11.1433969
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino centro Don Onorio Spada"
+}
+},
+{
+"type": "way",
+"id": 136026905,
+"center": {
+"lat": 46.072368,
+"lon": 11.1249372
+},
+"tags": {
+"historic": "yes",
+"name": "Torre Verde",
+"tourism": "attraction",
+"wikidata": "Q27994514",
+"wikipedia": "it:Torre Verde"
+}
+},
+{
+"type": "way",
+"id": 138783292,
+"center": {
+"lat": 46.0691876,
+"lon": 11.1242171
+},
+"tags": {
+"historic": "yes",
+"name": "Casa-torre Negri",
+"tourism": "attraction",
+"wikidata": "Q111103526",
+"wikipedia": "it:Torre Negri"
+}
+},
+{
+"type": "way",
+"id": 162221082,
+"center": {
+"lat": 46.0650909,
+"lon": 11.1256398
+},
+"tags": {
+"leisure": "park",
+"name": "Parco dei Mestieri"
+}
+},
+{
+"type": "way",
+"id": 213521363,
+"center": {
+"lat": 46.0626101,
+"lon": 11.1147304
+},
+"tags": {
+"name": "MUSE",
+"tourism": "museum",
+"wikidata": "Q15057316",
+"wikipedia": "it:MuSe"
+}
+},
+{
+"type": "way",
+"id": 295381600,
+"center": {
+"lat": 46.0478658,
+"lon": 11.1287715
+},
+"tags": {
+"leisure": "park",
+"name": "Parco Michele de Finis"
+}
+},
+{
+"type": "way",
+"id": 378575430,
+"center": {
+"lat": 46.0737163,
+"lon": 11.1142037
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Giuseppe Scoz"
+}
+},
+{
+"type": "way",
+"id": 424966007,
+"center": {
+"lat": 46.071409,
+"lon": 11.133615
+},
+"tags": {
+"leisure": "park",
+"name": "Belvedere Villa S.Iganzio"
+}
+},
+{
+"type": "way",
+"id": 486632388,
+"center": {
+"lat": 46.0560661,
+"lon": 11.1188709
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino dei colori"
+}
+},
+{
+"type": "way",
+"id": 486634953,
+"center": {
+"lat": 46.0569617,
+"lon": 11.1220134
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Duca d'Aosta"
+}
+},
+{
+"type": "way",
+"id": 554627639,
+"center": {
+"lat": 46.0579808,
+"lon": 11.145375
+},
+"tags": {
+"historic": "castle",
+"name": "Castello di Pietrapiana",
+"wikidata": "Q59197444"
+}
+},
+{
+"type": "way",
+"id": 574755828,
+"center": {
+"lat": 46.0671242,
+"lon": 11.1542682
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Itea Povo"
+}
+},
+{
+"type": "way",
+"id": 653155396,
+"center": {
+"lat": 46.0550001,
+"lon": 11.1197861
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Meteorologico"
+}
+},
+{
+"type": "way",
+"id": 664501092,
+"center": {
+"lat": 46.0525637,
+"lon": 11.1340578
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Vito Goller"
+}
+},
+{
+"type": "way",
+"id": 675489097,
+"center": {
+"lat": 46.0525002,
+"lon": 11.1275271
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Maria de Unterrichter"
+}
+},
+{
+"type": "way",
+"id": 675620799,
+"center": {
+"lat": 46.0517756,
+"lon": 11.1248436
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino ITEA Clarina"
+}
+},
+{
+"type": "way",
+"id": 675692791,
+"center": {
+"lat": 46.0554705,
+"lon": 11.1235865
+},
+"tags": {
+"leisure": "garden",
+"name": "Giardino delle erbe aromatiche Lungofersina"
+}
+},
+{
+"type": "way",
+"id": 693531850,
+"center": {
+"lat": 46.0623659,
+"lon": 11.1240078
+},
+"tags": {
+"leisure": "park",
+"name": "Passeggiata corso Tre Novembre"
+}
+},
+{
+"type": "way",
+"id": 788235420,
+"center": {
+"lat": 46.0711668,
+"lon": 11.1140302
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Andreas Hofer"
+}
+},
+{
+"type": "way",
+"id": 820475798,
+"center": {
+"lat": 46.0626557,
+"lon": 11.1525579
+},
+"tags": {
+"leisure": "park",
+"name": "Parco Salè - Area ex Mattivi"
+}
+},
+{
+"type": "way",
+"id": 960754714,
+"center": {
+"lat": 46.0616778,
+"lon": 11.151991
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Salé"
+}
+},
+{
+"type": "way",
+"id": 965155659,
+"center": {
+"lat": 46.0538947,
+"lon": 11.1239048
+},
+"tags": {
+"leisure": "garden",
+"name": "Orto Aperto"
+}
+},
+{
+"type": "way",
+"id": 1107837440,
+"center": {
+"lat": 46.0699464,
+"lon": 11.120684
+},
+"tags": {
+"leisure": "garden",
+"name": "Giardino della biblioteca"
+}
+},
+{
+"type": "way",
+"id": 1173222628,
+"center": {
+"lat": 46.0709539,
+"lon": 11.1270239
+},
+"tags": {
+"historic": "castle",
+"name": "Castello del Buonconsiglio",
+"tourism": "attraction",
+"wikidata": "Q247451",
+"wikipedia": "it:Castello del Buonconsiglio"
+}
+},
+{
+"type": "way",
+"id": 1173879653,
+"center": {
+"lat": 46.0654831,
+"lon": 11.1249646
+},
+"tags": {
+"leisure": "garden",
+"name": "Aiuola della pace"
+}
+},
+{
+"type": "way",
+"id": 1210270876,
+"center": {
+"lat": 46.0817677,
+"lon": 11.1016902
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino La Vela Centro civico,"
+}
+},
+{
+"type": "way",
+"id": 1319920996,
+"center": {
+"lat": 46.0625483,
+"lon": 11.1133204
+},
+"tags": {
+"leisure": "park",
+"name": "Biotopo del MUSE"
+}
+},
+{
+"type": "way",
+"id": 1389931666,
+"center": {
+"lat": 46.0526692,
+"lon": 11.1258985
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino Elsa Conci"
+}
+},
+{
+"type": "way",
+"id": 1481099465,
+"center": {
+"lat": 46.0678714,
+"lon": 11.1276106
+},
+"tags": {
+"historic": "monument",
+"name": "Monumento ad Alcide Degasperi",
+"wikidata": "Q132242166",
+"wikipedia": "it:Monumento ad Alcide De Gasperi"
+}
+},
+{
+"type": "way",
+"id": 1481484094,
+"center": {
+"lat": 46.0704588,
+"lon": 11.1311889
+},
+"tags": {
+"leisure": "park",
+"name": "Parco della Collina"
+}
+},
+{
+"type": "way",
+"id": 1485739669,
+"center": {
+"lat": 46.0715242,
+"lon": 11.1204346
+},
+"tags": {
+"historic": "monument",
+"name": "Monumento a Dante Alighieri",
+"tourism": "attraction",
+"wikidata": "Q1164948",
+"wikipedia": "it:Monumento a Dante a Trento"
+}
+},
+{
+"type": "way",
+"id": 1511473982,
+"center": {
+"lat": 46.070028,
+"lon": 11.1245282
+},
+"tags": {
+"name": "Casa Zabini-Zelgher",
+"tourism": "attraction"
+}
+},
+{
+"type": "way",
+"id": 1525480475,
+"center": {
+"lat": 46.0690383,
+"lon": 11.1160676
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino San Lorenzo"
+}
+},
+{
+"type": "way",
+"id": 1539018956,
+"center": {
+"lat": 46.0698496,
+"lon": 11.1257778
+},
+"tags": {
+"leisure": "garden",
+"name": "chiostro"
+}
+},
+{
+"type": "relation",
+"id": 1129802,
+"center": {
+"lat": 46.0683292,
+"lon": 11.1255449
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Firmian",
+"tourism": "attraction",
+"wikidata": "Q98969647",
+"wikipedia": "it:Palazzo Firmian (Trento)"
+}
+},
+{
+"type": "relation",
+"id": 1159024,
+"center": {
+"lat": 46.0690487,
+"lon": 11.1216956
+},
+"tags": {
+"historic": "yes",
+"name": "Palazzo Thun",
+"tourism": "attraction",
+"wikidata": "Q27989742"
+}
+},
+{
+"type": "relation",
+"id": 1297827,
+"center": {
+"lat": 46.0712519,
+"lon": 11.1205079
+},
+"tags": {
+"leisure": "park",
+"name": "Giardino di Piazza Dante"
+}
+},
+{
+"type": "relation",
+"id": 2185968,
+"center": {
+"lat": 46.0718352,
+"lon": 11.1253588
+},
+"tags": {
+"historic": "castle",
+"name": "Palazzo Trautmannsdorf",
+"wikidata": "Q110739938",
+"wikipedia": "it:Palazzo Trautmannsdorf - Saracini"
+}
+},
+{
+"type": "relation",
+"id": 2928319,
+"center": {
+"lat": 46.0772705,
+"lon": 11.1358661
+},
+"tags": {
+"leisure": "park",
+"name": "Parco delle Coste"
+}
+},
+{
+"type": "relation",
+"id": 5254073,
+"center": {
+"lat": 46.0634323,
+"lon": 11.1154019
+},
+"tags": {
+"leisure": "garden",
+"name": "Orti del MUSE"
+}
+},
+{
+"type": "relation",
+"id": 15322575,
+"center": {
+"lat": 46.0885923,
+"lon": 11.1342608
+},
+"tags": {
+"leisure": "park",
+"name": "Parco di Martignano"
+}
+},
+{
+"type": "relation",
+"id": 15545841,
+"center": {
+"lat": 46.0714915,
+"lon": 11.1273642
+},
+"tags": {
+"historic": "yes",
+"leisure": "garden",
+"name": "Fossa dei martiri",
+"wikidata": "Q131546547"
+}
+},
+{
+"type": "relation",
+"id": 16446209,
+"center": {
+"lat": 46.057986,
+"lon": 11.1391407
+},
+"tags": {
+"leisure": "park",
+"name": "Parco di Gocciadoro",
+"wikidata": "Q49538259"
+}
+},
+{
+"type": "relation",
+"id": 17604111,
+"center": {
+"lat": 46.072627,
+"lon": 11.1110698
+},
+"tags": {
+"name": "Museo nazionale storico degli Alpini",
+"tourism": "museum",
+"wikidata": "Q527433",
+"wikipedia": "it:Museo nazionale storico degli Alpini"
+}
+},
+{
+"type": "relation",
+"id": 18864668,
+"center": {
+"lat": 46.064026,
+"lon": 11.1379645
+},
+"tags": {
+"leisure": "garden",
+"name": "Parco didattico liceo Galilei"
+}
+},
+{
+"type": "relation",
+"id": 19218851,
+"center": {
+"lat": 46.0606613,
+"lon": 11.1136425
+},
+"tags": {
+"leisure": "park",
+"name": "Parco Fratelli Michelin",
+"wikidata": "Q49538529"
+}
+}
+]
+}
