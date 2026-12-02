@@ -31,8 +31,8 @@
 <body>
 
 <h1>Smart Trip Planner</h1>
-<p class="sub">Service Design and Engineering 2026/2027 – Final Project (individual) · <span class="ph">[Student name, student ID]</span><br>
-Repository: <span class="ph">[GitHub URL]</span> · API documentation: <code>docs/api/</code> (OpenAPI 3) and Swagger UI at <code>http://localhost:8000/docs</code></p>
+<p class="sub">Service Design and Engineering 2026/2027 – Final Project (individual) · Guoqing He, student ID 275967<br>
+Repository: <a href="https://github.com/hezhiqing79-max/smart-trip-planner">github.com/hezhiqing79-max/smart-trip-planner</a> · API documentation: <code>docs/api/</code> (OpenAPI 3) and Swagger UI at <code>http://localhost:8000/docs</code></p>
 
 <h2>1. Problem, users and main scenario</h2>
 <p>Visitors planning a short city break usually check the weather forecast, a map and a list of sights in separate places,
@@ -177,7 +177,7 @@ hold the database and POI cache. Configuration comes from environment variables 
 replaced by <code>httpx.MockTransport</code> (full call sequence, 401/403/404, refresh diff, weather outage, unreachable service → 503). GitHub Actions runs the tests
 per service, then builds the stack in offline mode and runs <code>scripts/smoke_test.sh</code> end to end.</li>
 </ul>
-<pre>git clone <span class="ph">[GitHub URL]</span> &amp;&amp; cd smart-trip-planner
+<pre>git clone https://github.com/hezhiqing79-max/smart-trip-planner &amp;&amp; cd smart-trip-planner
 docker compose up --build -d --wait            # OFFLINE=1 to run without external APIs
 python cli/tripcli.py register alice  &amp;&amp;  python cli/tripcli.py login alice
 python cli/tripcli.py plan Trento --days 3 --interests culture nature

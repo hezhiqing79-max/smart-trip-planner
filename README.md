@@ -6,7 +6,7 @@ live weather forecast with OpenStreetMap points of interest and builds a day-by-
 outdoor sights go on the sunniest days, museums and galleries on the rainy ones, and each day
 is ordered as a short walking route. A saved plan can be **refreshed** later when the forecast changes.
 
-Final project for *Service Design and Engineering* 2026/2027, University of Trento (1 student).
+Final project for *Service Design and Engineering* 2026/2027, University of Trento (individual project by Guoqing He, student ID 275967).
 The technical report is in [`docs/report/report.pdf`](docs/report/report.pdf).
 
 ## Architecture
@@ -63,6 +63,11 @@ scores and a warning. If Overpass is slow (public mirrors often take 30–60 s),
 running in the background and fills a 7-day disk cache for the next request.
 
 ## Run it
+
+```bash
+git clone https://github.com/hezhiqing79-max/smart-trip-planner
+cd smart-trip-planner
+```
 
 Requirements: Docker with Compose v2, and Python 3.10+ for the CLI (standard library only).
 
