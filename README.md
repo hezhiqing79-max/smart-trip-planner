@@ -12,7 +12,8 @@ The technical report is in [`docs/report/report.pdf`](docs/report/report.pdf).
 ## Architecture
 
 Six REST services in four layers, each in its own container. Services talk to each other only
-through their documented HTTP/JSON APIs.
+through their documented HTTP/JSON APIs. Two clients use the public API: a command-line client and a
+web UI ([`frontend/`](frontend/README.md), React, served by nginx on port 8080).
 
 | Layer | Service | Port | Responsibility |
 |---|---|---|---|
@@ -24,8 +25,8 @@ through their documented HTTP/JSON APIs.
 | Adapter | `adapter-geo` | 8004 | City geocoding (**Nominatim**, fallback Open-Meteo geocoding) and POIs (**Overpass / OpenStreetMap**) |
 
 ```
-            CLI (cli/tripcli.py)
-                    | HTTPS/JSON + Bearer JWT
+     CLI (cli/tripcli.py)    Web UI (frontend/, :8080, nginx /api proxy)
+                    | HTTP/JSON + Bearer JWT
              +--------------+
              | process-trip |                          process-centric
              +--------------+
@@ -69,13 +70,17 @@ git clone https://github.com/hezhiqing79-max/smart-trip-planner
 cd smart-trip-planner
 ```
 
-Requirements: Docker with Compose v2, and Python 3.10+ for the CLI (standard library only).
+Requirements: Docker with Compose v2. Optional: Python 3.10+ for the CLI (standard library only), and
+Node.js 20+ only for frontend development.
 
 ```bash
-docker compose up --build -d --wait      # builds and starts all 6 services
+docker compose up --build -d --wait      # builds and starts the 6 services + the web UI
 python cli/tripcli.py health
 ```
 
+**Web UI: http://localhost:8080.** Register, plan a trip (try Trento), open it, refresh it, and expand
+*Inspect* to see the service calls. For UI development with hot reload, see [`frontend/README.md`](frontend/README.md)
+(`cd frontend && npm install && npm run dev`, http://localhost:5173).
 Public API: http://localhost:8000 (Swagger UI at `/docs`). Each internal service's Swagger UI is
 also published on localhost ports 8001–8005 for inspection.
 
@@ -84,7 +89,7 @@ In offline mode only cities with a bundled snapshot can be planned (see `service
 
 Stop: `docker compose down` (add `-v` to also delete the database and cache volumes).
 
-### Demo with the CLI
+### Demo with the CLI (alternative to the web UI)
 
 ```bash
 python cli/tripcli.py register alice            # asks for a password
@@ -163,7 +168,7 @@ cd services/<service> && pytest -q
 There are 31 tests: unit tests per service, plus orchestration tests for `process-trip` that mock
 every downstream service with `httpx.MockTransport`. GitHub Actions
 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs each service's tests, then builds
-the stack in offline mode and runs the smoke test.
+the stack in offline mode and runs the smoke test. A separate job type-checks and builds the frontend.
 
 ## Repository layout
 
@@ -172,6 +177,7 @@ services/<name>/app        service code (FastAPI)
 services/<name>/tests      pytest suite
 services/<name>/Dockerfile container image
 cli/tripcli.py             command-line client
+frontend/                  web UI (Vite + React + TypeScript; nginx image)
 docs/api/                  OpenAPI documents
 docs/report/               technical report (PDF + HTML source)
 scripts/                   local runner, smoke test, OpenAPI export

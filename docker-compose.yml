@@ -66,6 +66,14 @@ services:
       adapter-weather: {condition: service_healthy}
     ports: ["8000:8000"]
 
+  # ---------------- Presentation (web UI). nginx serves the SPA and proxies /api -> process-trip
+  frontend:
+    <<: *service
+    build: ./frontend
+    depends_on:
+      process-trip: {condition: service_healthy}
+    ports: ["8080:80"]
+
 networks:
   backend: {}
 

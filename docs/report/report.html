@@ -62,8 +62,8 @@ can also be reused by other clients, for example a chatbot.</p>
     <rect x="0" y="226" width="720" height="58" fill="#f6eefa"/><text x="8" y="242">ADAPTER</text>
   </g>
   <!-- client -->
-  <rect x="290" y="4" width="140" height="26" rx="5" fill="#fff" stroke="#444"/>
-  <text x="360" y="21" text-anchor="middle">CLI  tripcli.py</text>
+  <rect x="250" y="4" width="220" height="26" rx="5" fill="#fff" stroke="#444"/>
+  <text x="360" y="21" text-anchor="middle">CLI tripcli.py  ·  Web UI (React, :8080)</text>
   <line x1="360" y1="30" x2="360" y2="52" stroke="#444" marker-end="url(#a)"/>
   <text x="368" y="45" font-size="9" fill="#555">REST/JSON + Bearer JWT</text>
   <!-- process -->
@@ -166,7 +166,7 @@ reliability is handled inside the adapter (next section).</p>
 <ul>
 <li><b>Implementation:</b> Python 3.11, FastAPI and Pydantic. Request and response schemas are declared as models, so every service
 publishes an OpenAPI 3 document and Swagger UI automatically. <code>httpx</code> handles service-to-service calls (async in
-the orchestrator), PyJWT handles tokens, and SQLite stores data. The CLI uses only the Python standard library.</li>
+the orchestrator), PyJWT handles tokens, and SQLite stores data. The CLI uses only the Python standard library. A web UI (Vite, React, TypeScript) is served by an nginx container on port 8080, which forwards <code>/api</code> to <code>process-trip</code>, so the browser sees one origin and no CORS setup is needed.</li>
 <li><b>Interfaces:</b> REST over HTTP with JSON. Resources are nouns, standard verbs and status codes are used, and representative
 examples are embedded in the schemas. Error bodies use the form <code>{"detail": ...}</code>. Exported specifications are in
 <code>docs/api/*.json</code>.</li>
@@ -182,6 +182,7 @@ docker compose up --build -d --wait            # OFFLINE=1 to run without extern
 python cli/tripcli.py register alice  &amp;&amp;  python cli/tripcli.py login alice
 python cli/tripcli.py plan Trento --days 3 --interests culture nature
 python cli/tripcli.py list  |  show 1  |  refresh 1  |  delete 1
+# or open http://localhost:8080 for the web UI
 bash scripts/smoke_test.sh                     # full end-to-end check of both scenarios</pre>
 
 <h2>6. Design decisions and limitations</h2>
