@@ -14,7 +14,7 @@ Scenario 2 - POST /plans/{id}/refresh  ("the forecast changed, re-plan")
     -> 2. adapter-weather /forecast -> 3. logic-planner /scores
     -> 4. logic-planner /itineraries -> 5. data-store PUT /trips/{id} (If-Match)
 
-Every response carries an `orchestration` trace (service, call, status, ms)
+The scenario responses (POST /plans, POST /plans/{id}/refresh) carry an `orchestration` trace (service, call, status, ms)
 so the composition is visible during the demo.
 """
 import asyncio

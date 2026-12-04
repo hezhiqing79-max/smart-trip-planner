@@ -109,8 +109,8 @@ can also be reused by other clients, for example a chatbot.</p>
   </g>
   <text x="196" y="170" font-size="9" fill="#555">users</text>
 </svg>
-<figcaption>Figure 1. Six containerised REST services in four layers. Solid arrows are synchronous HTTP/JSON calls; only
-<code>process-trip</code> is exposed to clients. <code>logic-auth</code> reaches persistence through <code>data-store</code>'s API, never through its database.</figcaption>
+<figcaption>Figure 1. Six containerised REST services in four layers. Solid arrows are synchronous HTTP/JSON calls; clients reach only
+<code>process-trip</code>, directly or through the web UI's nginx proxy (internal ports are bound to localhost for inspection). <code>logic-auth</code> reaches persistence through <code>data-store</code>'s API, never through its database.</figcaption>
 </figure>
 
 <table>
@@ -145,10 +145,11 @@ can also be reused by other clients, for example a chatbot.</p>
 weather and POIs are fetched concurrently because they do not depend on each other. Its result joins data from five services
 into one response. Scenario 2 reuses the same building blocks in a different flow: it reads the stored POIs instead of
 calling Overpass again, uses optimistic locking so a concurrent change is reported as 409 rather than overwritten, and returns
-the list of days whose label or stops changed. Every <code>/plans</code> response includes an <code>orchestration</code>
-trace (step, service, call, HTTP status, ms), and the CLI prints it, so the composition can be seen in the live demo.</p>
+the list of days whose label or stops changed. Both scenario responses include an <code>orchestration</code>
+trace (step, service, call, HTTP status, ms); the CLI prints it and the web UI shows it in an <i>Inspect</i> panel, so the
+composition can be seen in the live demo.</p>
 <p><b>Failure handling.</b> The orchestrator maps downstream failures to clear public errors: connection failure → 503 naming
-the service, unexpected status → 502, unknown city → 404, forecast range → 422. Weather is treated as optional: if
+the service, unexpected status → 502, unknown city → 404, forecast range → 422 (409 when refreshing a plan whose dates have left the forecast window). Weather is treated as optional: if
 <code>adapter-weather</code> fails, the plan is still built with neutral scores and a warning. POIs are required, so their
 reliability is handled inside the adapter (next section).</p>
 
@@ -171,11 +172,11 @@ the orchestrator), PyJWT handles tokens, and SQLite stores data. The CLI uses on
 examples are embedded in the schemas. Error bodies use the form <code>{"detail": ...}</code>. Exported specifications are in
 <code>docs/api/*.json</code>.</li>
 <li><b>Deployment:</b> one Docker image per service (<code>python:3.11-slim</code>, with a health check), wired by
-<code>docker-compose.yml</code> on a private network. Health-gated <code>depends_on</code> sets the start order, and named volumes
+<code>docker-compose.yml</code> on a private network, plus a two-stage Node → nginx image for the web UI (seven containers). Health-gated <code>depends_on</code> sets the start order, and named volumes
 hold the database and POI cache. Configuration comes from environment variables (service URLs, JWT secret, offline mode).</li>
 <li><b>Quality:</b> 31 pytest tests. Each service has unit tests, and the orchestrator is tested with every downstream service
 replaced by <code>httpx.MockTransport</code> (full call sequence, 401/403/404, refresh diff, weather outage, unreachable service → 503). GitHub Actions runs the tests
-per service, then builds the stack in offline mode and runs <code>scripts/smoke_test.sh</code> end to end.</li>
+per service, type-checks and builds the web UI, then builds the stack in offline mode and runs <code>scripts/smoke_test.sh</code> end to end.</li>
 </ul>
 <pre>git clone https://github.com/hezhiqing79-max/smart-trip-planner &amp;&amp; cd smart-trip-planner
 docker compose up --build -d --wait            # OFFLINE=1 to run without external APIs

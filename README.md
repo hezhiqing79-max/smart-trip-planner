@@ -53,8 +53,9 @@ introspect → `data-store GET /trips/{id}` (ownership check, ETag) → `adapter
 → `logic-planner POST /scores` → `POST /itineraries` → `data-store PUT /trips/{id}` with
 `If-Match`. The response lists the days whose weather label or stops changed.
 
-Every response from `/plans` includes an `orchestration` trace (step, service, call, status,
-milliseconds), so the composition can be seen during the demo.
+The responses of both scenarios include an `orchestration` trace (step, service, call, status,
+milliseconds), so the composition can be seen during the demo: the CLI prints it and the web UI shows it
+under *Inspect*. `GET /plans/{id}` returns the stored plan without a trace.
 
 **Fault tolerance.** If the forecast is unavailable, the trip is still planned with neutral
 scores and a warning. If Overpass is slow (public mirrors often take 30–60 s), `adapter-geo` waits
@@ -118,6 +119,20 @@ bash scripts/run_local.sh                         # starts all services on ports
 ```
 
 ## API documentation
+
+Public API (`process-trip`, port 8000; the web UI reaches it as `/api/...`):
+
+| Method and path | Auth | Purpose |
+|---|---|---|
+| `GET /` | none | Entry point with links to resources |
+| `GET /health` | none | Health of the public API and every downstream service |
+| `POST /auth/register` | none | Create an account (`{"username", "password"}`) |
+| `POST /auth/login` | none | Get a bearer JWT (valid 60 minutes) |
+| `POST /plans` | Bearer | Plan a trip (scenario 1), 201 |
+| `GET /plans` | Bearer | List my plans |
+| `GET /plans/{id}` | Bearer | Get one of my plans (403 if it belongs to another user) |
+| `POST /plans/{id}/refresh` | Bearer | Re-plan with the latest forecast (scenario 2) |
+| `DELETE /plans/{id}` | Bearer | Delete one of my plans, 204 |
 
 - Live Swagger UI: `http://localhost:<port>/docs` for each service.
 - Exported OpenAPI 3 documents: [`docs/api/`](docs/api/). Regenerate with `python scripts/export_openapi.py`.
